@@ -12,8 +12,7 @@ gold **NEW** tag on anything that wasn't there last time.
 
 ![The Gig Tracker dashboard, showing new listings from several job boards](docs/screenshot.png)
 
-> **This repo holds the finished extension and nothing else. No source lives here.**
-> See [Why downloads have a repo of their own](#why-downloads-have-a-repo-of-their-own).
+> **This repository holds the finished extension and nothing else. No source lives here.**
 
 ---
 
@@ -110,20 +109,13 @@ nothing to anyone. It never sees your passwords. Full details: **[PRIVACY.md](PR
 
 ---
 
-## Why downloads have a repo of their own
+## Updates
 
-Firefox checks for updates with a plain request that carries no login. A GitHub release, and
-any file in a repo, inherits that repo's visibility — so files kept beside private source
-would be invisible to the very thing that needs to download them. Hence this repo:
-**public, finished builds only.**
-
-`updates.json` is the file every installed Firefox copy checks. It and the signed files under
-`releases/` are written automatically on each release — **do not edit them by hand.**
-
-**This repository must stay public, permanently, and keep its name.** If it is ever made
-private, renamed or deleted, every installed copy of Gig Tracker loses its updates at the same
-moment, and nothing can fix that from the extension's side. See **[GOTCHAS.md](GOTCHAS.md)**
-before changing anything about this repo.
+Firefox checks this repository for a new version about once a day and installs it by itself.
+That check is a plain request with no login, which is why the downloads live in a public
+repository of their own. Chrome and the other browsers don't update it for you — download the
+new zip and reload, as described under [Install](#install). If something goes wrong,
+[HELPME.md](HELPME.md) covers it.
 
 ---
 
