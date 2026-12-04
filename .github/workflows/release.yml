@@ -1,0 +1,62 @@
+name: Publish releases
+
+# Turns each version folder under releases/ into a GitHub release with
+# friendly file names, so the Releases page is the download page. The folders
+# are written by tools/publish-updates.sh in the (private) source repo.
+#
+# Only folders that hold a Chrome zip get a release: older ones predate this
+# repo carrying Chrome builds, and stay reachable through updates.json alone.
+
+on:
+  push:
+    branches: [main]
+    paths: ['releases/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-releases
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Make a release for each version folder that lacks one
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          newest=$(ls releases | sort -V | tail -1)
+          for dir in $(ls releases | sort -V); do
+            v=${dir#v}
+            xpi=$(ls releases/$dir/*.xpi 2>/dev/null | head -1 || true)
+            zip=$(ls releases/$dir/*chrome*.zip 2>/dev/null | head -1 || true)
+            [ -n "$xpi" ] && [ -n "$zip" ] || continue
+            if gh api "repos/$REPO/releases/tags/$dir" > /dev/null 2>&1; then
+              echo "$dir already released"; continue
+            fi
+            latest=false; [ "$dir" = "$newest" ] && latest=true
+            notes="**Firefox:** click \`gig-tracker-$v-firefox.xpi\` below while in Firefox. It updates itself from then on.
+          **Chrome, Edge, Brave, Opera, Vivaldi, Arc:** download \`gig-tracker-$v-chrome.zip\`, unzip it, and load it — see the [install guide](https://github.com/$REPO#install)."
+            [ -f "releases/$dir/NOTES.md" ] && notes="$(cat "releases/$dir/NOTES.md")
+
+          $notes"
+            id=$(gh api -X POST "repos/$REPO/releases" -f tag_name="$dir" -f target_commitish="$GITHUB_SHA" \
+              -f name="Gig Tracker $v" -f body="$notes" -f make_latest="$latest" --jq .id)
+            # Uploaded with curl so each file carries the right type: an .xpi
+            # served as application/x-xpinstall installs on click in Firefox
+            # instead of only downloading.
+            up() {
+              curl -fsS -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: $3" \
+                --data-binary "@$1" "https://uploads.github.com/repos/$REPO/releases/$id/assets?name=$2" > /dev/null
+            }
+            up "$xpi" "gig-tracker-$v-firefox.xpi" application/x-xpinstall
+            up "$zip" "gig-tracker-$v-chrome.zip" application/zip
+            echo "$dir released (latest: $latest)"
+          done
