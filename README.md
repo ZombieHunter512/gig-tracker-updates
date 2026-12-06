@@ -6,6 +6,8 @@
 
 [**Download the latest version →**](https://github.com/ZombieHunter512/gig-tracker-updates/releases/latest)
 
+Made by Lost Pixel · [**More Tools by Lost Pixel →**](https://lostpixelmedia.com/)
+
 A browser extension for stagehands, techs and touring crew. It visits the job boards you
 already use, with the logins you already have, and puts every listing in one table with a
 gold **NEW** tag on anything that wasn't there last time.
