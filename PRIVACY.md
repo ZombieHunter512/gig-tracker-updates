@@ -1,6 +1,6 @@
 # Gig Tracker — Privacy Policy
 
-_Last updated: October 22, 2026 (Workforce WS sign-in)_
+_Last updated: December 15, 2026 (the home page)_
 
 Gig Tracker is a browser extension that checks the production-crew job boards
 you choose and shows you which listings are new.
@@ -21,10 +21,28 @@ are kept in your browser's extension storage. If you are signed in to your
 browser's sync feature, your settings travel with your browser account the
 same way your bookmarks do.
 
-Gig Tracker has no servers of its own. It does not send your listings,
-settings, logins, browsing history or anything else to the developer or to
-anyone else. It contains no analytics, tracking or advertising, and nothing
-is sold or shared.
+Gig Tracker does not send your listings, settings, logins, browsing history
+or anything else to the developer or to anyone else. It contains no
+analytics, tracking or advertising, and nothing is sold or shared.
+
+## The home page
+
+From version 2.10, Gig Tracker has a home page at
+https://gig.lostpixelmedia.com/ that shows your report and has a Go button
+to start a check. The page itself is an ordinary web page with nothing
+personal in it — everyone is served the same empty one. When you open it,
+the extension hands your report to the page inside your own browser. The
+report is not sent to the site: the page is set up so that your browser
+refuses to let it send anything to any server, including its own.
+
+The page can ask the extension for three things only: show the report, run
+a check, and open Settings. It cannot change your settings or reach your
+sign-ins, and no other website can ask the extension for anything. Like any
+website, the company that hosts the page (Cloudflare) sees that a browser
+loaded it; that record holds none of your listings.
+
+You never have to use the home page. The dashboard inside the extension
+works exactly as before.
 
 ## Passwords
 
