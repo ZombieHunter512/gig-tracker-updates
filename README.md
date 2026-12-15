@@ -95,7 +95,10 @@ phone browsers only take extensions from their own stores.
 
 ## First run
 
-Click the Gig Tracker icon in the toolbar to open the dashboard, then **Run check**.
+Open **[gig.lostpixelmedia.com](https://gig.lostpixelmedia.com/)** and press **Go** — bookmark
+it, and that page is all you need. (Or click the Gig Tracker icon in the toolbar to open the
+same dashboard inside the extension, then **Run check**.) The home page needs version 2.10 or
+newer.
 
 Your tab walks through the boards one by one and comes back with the report. When a board
 needs you to sign in, it stops on that board's login page — log in as you normally would and
@@ -106,8 +109,9 @@ when something new turns up.
 
 ## Privacy
 
-Everything Gig Tracker finds stays in your browser. It has no servers of its own and sends
-nothing to anyone. It never sees your passwords. Full details: **[PRIVACY.md](PRIVACY.md)**.
+Everything Gig Tracker finds stays in your browser, and it sends nothing to anyone. Its home
+page is handed your report inside your browser and is not allowed to send it on. It never sees
+your passwords. Full details: **[PRIVACY.md](PRIVACY.md)**.
 
 ---
 

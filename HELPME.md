@@ -47,6 +47,22 @@ carries on working.
 **Gig Tracker vanished.** The folder it was loaded from was moved or deleted. Unzip it again
 somewhere permanent and **Load unpacked** again.
 
+## The home page (gig.lostpixelmedia.com)
+
+**It says "Gig Tracker isn't answering in this browser".** The page needs Gig Tracker 2.10 or
+newer, in the same browser you opened the page in.
+
+- **Firefox:** Firefox asks before an extension may work with a page. Type `about:addons` in
+  the address bar, click **Gig Tracker**, open the **Permissions and data** tab, and switch on
+  **gig.lostpixelmedia.com**. Then reload the page. If there is no such switch, your copy is
+  older than 2.10 — click the gear on that `about:addons` page and choose **Check for Updates**.
+- **Chrome, Edge and the rest:** download the newest `-chrome.zip`, unzip it over the same
+  folder, and click the reload arrow on Gig Tracker's card on the extensions page. Then reload
+  the home page.
+
+**Clicking the toolbar icon opens a menu instead of the dashboard.** Use the home page instead:
+it shows the same report and its **Go** button starts a check.
+
 ## Inside the dashboard
 
 **A board says "signed out".** Run the check again; when it stops on that board's login page,
